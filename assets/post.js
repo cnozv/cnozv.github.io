@@ -122,56 +122,88 @@
   function listPage(ul) {
     var bar = document.querySelector('[data-posts-filter]');
     var views = document.querySelector('[data-posts-view]');
-    var cat = '', tag = '', view = 'cards'; // 기본은 이미지 보기
+    var grouped = ul.hasAttribute('data-grouped');   // 분류별로 묶어서 보여 주기 (기록 페이지)
+    var fixedCat = ul.dataset.cat || '';              // 한 분류만 보여 주기 (게임 플레이 리뷰의 "리뷰 글")
+    var cat = '', tag = '', view = 'cards';           // 기본은 이미지 보기
     try { view = localStorage.getItem('posts-view') || 'cards'; } catch (e) {}
-    function fromHash() { try { cat = decodeURIComponent(location.hash.slice(1)); } catch (e) { cat = ''; } tag = ''; }
+    if (ul.dataset.fixedView) view = ul.dataset.fixedView;
+    var lists = [ul];
+    function fromHash() {
+      tag = '';
+      if (fixedCat) { cat = fixedCat; return; }
+      if (grouped) { cat = ''; return; }
+      try { cat = decodeURIComponent(location.hash.slice(1)); } catch (e) { cat = ''; }
+    }
     function apply() {
-      ul.className = 'plist' + (view === 'cards' ? ' cards' : '');
-      Array.prototype.forEach.call(ul.children, function (li) {
-        li.hidden = !!((cat && li.dataset.cat !== cat) || (tag && li.dataset.tags.split('|').indexOf(tag) === -1));
+      lists.forEach(function (l) {
+        l.className = 'plist' + (view === 'cards' ? ' cards' : '') + (grouped ? ' wide' : '') + (ul.dataset.size ? ' ' + ul.dataset.size : '');
+        var shown = 0;
+        Array.prototype.forEach.call(l.children, function (li) {
+          li.hidden = !!((cat && li.dataset.cat !== cat) || (tag && li.dataset.tags.split('|').indexOf(tag) === -1));
+          if (!li.hidden) shown += 1;
+        });
+        if (grouped && l.parentNode.tagName === 'SECTION') l.parentNode.hidden = !shown; // 걸러서 빈 묶음은 숨긴다
       });
-      document.querySelectorAll('[data-cat-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.catBtn === cat)); });
-      ul.querySelectorAll('[data-tag]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tag === tag)); });
-      if (views) views.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+      document.querySelectorAll('[data-cat-btn]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.catBtn === cat)); });
+      document.querySelectorAll('.plist [data-tag]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.tag === tag)); });
+      if (views) views.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.view === view)); });
+    }
+    function row(i) {
+      var href = 'post.html?p=' + encodeURIComponent(i.slug);
+      var li = el('li'); li.dataset.cat = i.category || ''; li.dataset.tags = (i.tags || []).join('|');
+      var pic = el('a', 'th'); pic.href = href; pic.tabIndex = -1;
+      if (i.thumb) { var img = el('img'); img.src = /^https?:/.test(i.thumb) ? i.thumb : (i.priv ? PBASE : BASE) + i.thumb; img.alt = ''; img.loading = 'lazy'; pic.appendChild(img); }
+      var box = el('div');
+      var t = el('a', 't', i.title || i.slug); t.href = href;
+      box.appendChild(t);
+      box.appendChild(el('p', 'm', [i.date, grouped ? '' : i.category, i.priv ? '비공개' : ''].filter(Boolean).join(', ')));
+      if (i.tags && i.tags.length) {
+        var tags = el('ul', 'boxes');
+        i.tags.forEach(function (x) { var btn = el('button', '', x); btn.type = 'button'; btn.dataset.tag = x; var w = el('li'); w.appendChild(btn); tags.appendChild(w); });
+        box.appendChild(tags);
+      }
+      li.appendChild(pic); li.appendChild(box);
+      return li;
     }
     fromHash();
     index().then(function (list) {
       // 내 컴퓨터에서는 비공개 글도 같이 보여 준다
-      return privateIndex().then(function (p) { return list.concat(p.map(function (i) { return Object.assign({}, i, { priv: true }); })); });
+      return privateIndex().then(function (pv) { return list.concat(pv.map(function (i) { return Object.assign({}, i, { priv: true }); })); });
     }).then(function (list) {
-      var posts = sorted(list).filter(function (i) { return (i.kind || '글') === '글'; });
+      // data-exclude 에 적힌 분류는 이 목록에서 뺀다 (기록에서는 리뷰를 빼고, 리뷰는 게임 플레이 리뷰에만 둔다)
+      var skip = (ul.dataset.exclude || '').split(',').filter(Boolean);
+      var posts = sorted(list).filter(function (i) { return (i.kind || '글') === '글' && skip.indexOf(i.category || '') === -1; });
       var cats = [];
       posts.forEach(function (i) { if (i.category && cats.indexOf(i.category) === -1) cats.push(i.category); });
-      cats.sort(function (a, b) { var x = ORDER.indexOf(a), y = ORDER.indexOf(b); return (x === -1 ? 99 : x) - (y === -1 ? 99 : y) || a.localeCompare(b); });
-      if (bar) {
-        bar.innerHTML = '';
-        [''].concat(cats).forEach(function (c) { var b = el('button', '', c || '전체'); b.type = 'button'; b.dataset.catBtn = c; bar.appendChild(b); });
-      }
-      ul.innerHTML = '';
-      posts.forEach(function (i) {
-        var href = 'post.html?p=' + encodeURIComponent(i.slug);
-        var li = el('li'); li.dataset.cat = i.category || ''; li.dataset.tags = (i.tags || []).join('|');
-        var pic = el('a', 'th'); pic.href = href; pic.tabIndex = -1;
-        if (i.thumb) { var img = el('img'); img.src = /^https?:/.test(i.thumb) ? i.thumb : (i.priv ? PBASE : BASE) + i.thumb; img.alt = ''; img.loading = 'lazy'; pic.appendChild(img); }
-        var box = el('div');
-        var a = el('a', 't', i.title || i.slug); a.href = href;
-        box.appendChild(a);
-        box.appendChild(el('p', 'm', [i.date, i.category, i.priv ? '비공개' : ''].filter(Boolean).join(', ')));
-        if (i.tags && i.tags.length) {
-          var tags = el('ul', 'boxes');
-          i.tags.forEach(function (t) { var b = el('button', '', t); b.type = 'button'; b.dataset.tag = t; var x = el('li'); x.appendChild(b); tags.appendChild(x); });
-          box.appendChild(tags);
+      cats.sort(function (x, y) { var m = ORDER.indexOf(x), n = ORDER.indexOf(y); return (m === -1 ? 99 : m) - (n === -1 ? 99 : n) || x.localeCompare(y); });
+      if (grouped) {
+        // 분류마다 작은 제목과 목록을 하나씩 만든다. 분류가 없는 글은 맨 뒤에 제목 없이 둔다
+        var host = ul.parentNode;
+        lists = [];
+        cats.concat(posts.some(function (i) { return !i.category; }) ? [''] : []).forEach(function (c) {
+          var sec = el('section', 'group wide');
+          if (c) { sec.id = 'c-' + c; sec.appendChild(el('h2', '', c)); }
+          var l = el('ul', 'plist');
+          posts.filter(function (i) { return (i.category || '') === c; }).forEach(function (i) { l.appendChild(row(i)); });
+          sec.appendChild(l); host.insertBefore(sec, ul); lists.push(l);
+        });
+        ul.remove();
+      } else {
+        if (bar) {
+          bar.innerHTML = '';
+          [''].concat(cats).forEach(function (c) { var x = el('button', '', c || '전체'); x.type = 'button'; x.dataset.catBtn = c; bar.appendChild(x); });
         }
-        li.appendChild(pic); li.appendChild(box); ul.appendChild(li);
-      });
+        ul.innerHTML = '';
+        posts.forEach(function (i) { ul.appendChild(row(i)); });
+      }
       apply();
     });
     document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('button[data-cat-btn], button[data-tag], button[data-view]');
-      if (!b) return;
-      if (b.dataset.catBtn !== undefined) { cat = b.dataset.catBtn; tag = ''; history.replaceState(null, '', cat ? '#' + encodeURIComponent(cat) : location.pathname); }
-      else if (b.dataset.tag !== undefined) tag = tag === b.dataset.tag ? '' : b.dataset.tag;
-      else { view = b.dataset.view; try { localStorage.setItem('posts-view', view); } catch (err) {} }
+      var x = e.target.closest && e.target.closest('button[data-cat-btn], .plist button[data-tag], [data-posts-view] button[data-view]');
+      if (!x) return;
+      if (x.dataset.catBtn !== undefined) { cat = x.dataset.catBtn; tag = ''; history.replaceState(null, '', cat ? '#' + encodeURIComponent(cat) : location.pathname); }
+      else if (x.dataset.tag !== undefined) tag = tag === x.dataset.tag ? '' : x.dataset.tag;
+      else { view = x.dataset.view; try { localStorage.setItem('posts-view', view); } catch (err) {} }
       apply();
     });
     window.addEventListener('hashchange', function () { fromHash(); apply(); });

@@ -23,3 +23,13 @@ document.addEventListener('click', function (e) {
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
 });
+
+// 목록의 한 줄(그림이나 제목이 아닌 빈 곳)을 눌러도 그 글이나 작업이 열리게 한다
+document.addEventListener('click', function (e) {
+  if (e.defaultPrevented || e.button !== 0 || !e.target.closest) return;
+  if (e.target.closest('a, button')) return;
+  var li = e.target.closest('.plist > li, .tiles > li, .items > li');
+  if (!li) return;
+  var a = li.querySelector('a.t');
+  if (a) a.click();
+});
