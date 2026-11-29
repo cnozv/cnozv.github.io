@@ -596,3 +596,7 @@ body.dpage { background: var(--bg); }
 .post .text .fn.beside li { position: absolute; left: calc(100% + 36px); padding: 0 0 0 1.5em; font-size: 13px; line-height: 1.6; color: var(--mute); text-align: left; word-break: normal; overflow-wrap: anywhere; }
 .post .text .fn.beside li::before { content: attr(data-n); position: absolute; left: 0; top: 0; color: var(--ink); }
 .post .text .fn.beside .fnback { display: none; }
+
+/* 목록/이미지 버튼은 언제나 오른쪽 위에 둔다 ("새 글"이 안 보이는 실제 사이트에서도 왼쪽으로 가지 않게) */
+.pbar { align-items: flex-start; }
+.pbar .pview { margin-left: auto; }
