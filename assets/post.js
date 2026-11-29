@@ -88,6 +88,35 @@
   function slugOf(href) { var m = /[?&]p=([^&#]+)/.exec(href || ''); return m ? decodeURIComponent(m[1]) : ''; }
   function fill(scope, name, text) { var el = scope.querySelector('[data-post="' + name + '"]'); if (el) el.textContent = text || ''; return el; }
 
+  // 각주를 본문 오른쪽 빈 칸에 놓는다. 각주마다 본문에서 그 번호가 달린 줄과 같은 높이에 온다.
+  // 오른쪽에 자리가 모자라면(좁은 화면) 아무것도 하지 않아서, 각주는 글 맨 아래에 그대로 있다.
+  function sideNotes(text) {
+    var ol = text.querySelector('ol.fn');
+    var media = text.closest ? text.closest('.d-media') : null;
+    if (!ol || !media) return;
+    var items = Array.prototype.slice.call(ol.children);
+    items.forEach(function (li, n) { li.setAttribute('data-n', n + 1); });
+    function place() {
+      var cs = getComputedStyle(media);
+      var room = media.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - text.offsetWidth;
+      if (room < 250) { ol.classList.remove('beside'); items.forEach(function (li) { li.style.top = ''; li.style.width = ''; }); return; }
+      ol.classList.add('beside');
+      var width = Math.min(room - 36, 300), box = text.getBoundingClientRect(), next = 0;
+      items.forEach(function (li) {
+        var ref = text.querySelector('[id="fnref-' + li.id.replace(/^fn-/, '') + '"]');
+        var top = ref ? ref.getBoundingClientRect().top - box.top - 4 : next;
+        if (top < next) top = next; // 앞 각주와 겹치면 그 아래로 민다
+        li.style.width = width + 'px';
+        li.style.top = top + 'px';
+        next = top + li.offsetHeight + 12;
+      });
+    }
+    place();
+    // 이미지가 늦게 뜨거나 창 크기가 바뀌어 본문 높이가 달라지면 다시 맞춘다
+    if (window.ResizeObserver) { var ro = new ResizeObserver(place); ro.observe(text); ro.observe(media); }
+    else window.addEventListener('resize', place);
+  }
+
   function load(scope, slug) {
     var body = scope.querySelector('[data-post="body"]');
     if (!slug || !/^[\w.\-가-힣]+$/.test(slug)) { if (body) body.textContent = '글을 찾지 못했습니다.'; return Promise.resolve(); }
@@ -110,6 +139,7 @@
       var d = fill(scope, 'date', p.meta.date);
       if (d) d.hidden = !p.meta.date;
       body.innerHTML = window.PostMd.render(p.body, { img: function (s) { return /^https?:/.test(s) ? s : (priv ? PBASE : BASE) + s; } });
+      sideNotes(body);
       if (p.meta.title) document.title = p.meta.title + ' | PARK MINJI';
       var edit = scope.querySelector('[data-post="edit"]');
       if (edit && Store.canEdit()) { edit.hidden = false; edit.querySelector('a').href = 'edit.html?p=' + encodeURIComponent(slug); }

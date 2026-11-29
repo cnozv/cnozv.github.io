@@ -586,3 +586,13 @@ body.dpage { background: var(--bg); }
 
 /* 글꼴 굵기: 웹에서 받는 가변형 Pretendard 는 같은 숫자여도 컴퓨터에 깔린 것보다 얇게 보인다.
    그래서 보통은 470, 중간은 570, 조금 굵게는 635 로 쓴다 (깔린 글꼴의 400, 500, 600 과 같은 진하기). 굵게는 700 그대로 */
+
+/* 글 본문 가로폭: 한 줄이 너무 길면 읽기 힘들어서 한글 45자쯤 들어가는 폭으로 */
+.d-media .post .text { max-width: 45em; }
+
+/* 각주를 본문 오른쪽 빈 칸에 놓을 때 (넓은 화면): 맨 아래의 각주 목록은 자리를 차지하지 않고, 각주 하나하나가 번호 달린 줄 옆에 놓인다 */
+.d-media .post .text { position: relative; }
+.post .text .fn.beside { margin: 0; padding: 0; border: 0; height: 0; list-style: none; }
+.post .text .fn.beside li { position: absolute; left: calc(100% + 36px); padding: 0 0 0 1.5em; font-size: 13px; line-height: 1.6; color: var(--mute); text-align: left; word-break: normal; overflow-wrap: anywhere; }
+.post .text .fn.beside li::before { content: attr(data-n); position: absolute; left: 0; top: 0; color: var(--ink); }
+.post .text .fn.beside .fnback { display: none; }

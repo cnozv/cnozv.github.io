@@ -4,6 +4,7 @@ kind: 글
 category: 후기
 tags: 넥슨, 게임잼, 기획
 thumb: img/2024-07-22-nexon-gamejam-1795963545421-274.webp
+pin: yes
 
 저번주, 넥슨에서 진행한 대학생 게임잼에 기획 포지션으로 참여했다.
 
