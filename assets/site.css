@@ -558,3 +558,6 @@ body.dpage { background: var(--bg); }
 .side .menu li a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
 /* 아래쪽 메뉴는 검정은 그대로 두고 굵기만 보통으로: 검정이면 맨 윗급, 굵은 것은 아래에 딸린 작업이 있는 묶음 이름 */
 .side .menu li a { font-weight: 400; }
+
+/* 첫 화면에 소개글이 없을 때: 그림과 현재 소속을 예전 폭(900px)으로 */
+.home-plain figure, .home-plain .now { max-width: 900px; }
