@@ -561,3 +561,21 @@ body.dpage { background: var(--bg); }
 
 /* 첫 화면에 소개글이 없을 때: 그림과 현재 소속을 예전 폭(900px)으로 */
 .home-plain figure, .home-plain .now { max-width: 900px; }
+
+/* 내용이 한 화면에 다 들어오는 페이지는 스크롤이 생기지 않게 한다 (넓은 화면).
+   페이지 전체가 화면 높이를 채우고, 맨 아래 줄(© 와 이메일)은 화면 바닥에 붙는다. 내용이 길면 평소처럼 내용 아래에 온다 */
+@media (min-width: 768px) {
+  .wrap { min-height: 100vh; grid-template-rows: 1fr auto; padding-bottom: 32px; }
+  .foot { align-self: end; margin-top: 56px; }
+  /* 첫 화면(소개글 없을 때): 화면이 낮으면 그림을 비율 그대로 줄여서 현재 소속까지 한 화면에 들어오게 한다 */
+  .home-plain figure img { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 445px); min-height: 240px; }
+}
+
+/* 첫 화면 오른쪽 칸(소개글, 현재 소속)은 너무 길게 뻗지 않게 폭을 줄인다. 현재 소속의 표가 줄바꿈되지 않을 만큼은 남긴다 */
+.home-side { max-width: 380px; }
+/* "시프트업 / 프로젝트 스피릿": 아래 표와 같은 크기로 (굵기만 조금 다르게) */
+.now .t { font-size: 15px; line-height: 1.6; font-weight: 600; }
+/* "시프트업 / 프로젝트 스피릿": 눈에 덜 띄게 굵기를 보통으로 */
+.now .t { font-weight: 400; }
+/* "시프트업 / 프로젝트 스피릿": 굵게와 보통의 중간 굵기 */
+.now .t { font-weight: 500; }
