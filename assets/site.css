@@ -550,3 +550,11 @@ body.dpage { background: var(--bg); }
 
 /* 묶음 제목 (레벨디자인, 인디게임, 리뷰 글, 플레이 리뷰, 에세이 ...): 날짜 글씨와 같은 크기의 굵은 검정 */
 .group > h2 { font-size: 14px; font-weight: 700; color: var(--ink); }
+
+/* 목차: 묶음 이름(레벨디자인, 인디게임, 전시)과 아래쪽 메뉴(작업 전체, 기록 ...)는 같은 급이므로 똑같이 굵은 검정으로.
+   그 아래 딸린 작업 이름만 회색이다. 글씨 크기는 모두 같다 */
+.side h2 { font-size: 14px; }
+.side .menu li a { color: var(--ink); font-weight: 700; }
+.side .menu li a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+/* 아래쪽 메뉴는 검정은 그대로 두고 굵기만 보통으로: 검정이면 맨 윗급, 굵은 것은 아래에 딸린 작업이 있는 묶음 이름 */
+.side .menu li a { font-weight: 400; }
