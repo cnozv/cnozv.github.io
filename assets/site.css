@@ -4,11 +4,11 @@
 :root { --bg: #fafafa; --ink: #141414; --mute: #6e6e6e; --line: #dcdcdc; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 470 16px/1.65 "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; font-weight: 400; font-size: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; font-weight: 470; font-size: inherit; }
 ul, ol { list-style: none; }
 img { display: block; width: 100%; height: auto; background: #ececec; }
 iframe { display: block; width: 100%; border: 0; background: #ececec; }
@@ -32,19 +32,19 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 .home figcaption { margin-top: 8px; font-size: 14px; }
 .now { margin-top: 56px; font-size: 14px; line-height: 1.7; }
 .now h2 { color: var(--mute); }
-.now .t { font-weight: 600; }
+.now .t { font-weight: 635; }
 
 /* 작업 전체: 대표 이미지 + 글 한 줄씩 */
 .group + .group { margin-top: 64px; }
 .group > h2 { font-size: 12px; font-weight: 700; margin-bottom: 16px; }
 .items li { display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 28px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); }
 .items li:last-child { border-bottom: 1px solid var(--line); }
-.items .t { font-size: 18px; line-height: 1.4; font-weight: 500; }
+.items .t { font-size: 18px; line-height: 1.4; font-weight: 570; }
 .items .m { font-size: 14px; color: var(--mute); margin-top: 4px; }
 .items .d { font-size: 14px; margin-top: 10px; max-width: 34em; }
 
 /* 작업 상세 */
-.detail h1 { font-size: 26px; line-height: 1.35; font-weight: 600; }
+.detail h1 { font-size: 26px; line-height: 1.35; font-weight: 635; }
 .detail .kind { color: var(--mute); margin-bottom: 28px; }
 .intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 40px; align-items: start; margin-bottom: 56px; }
 .intro p + p { margin-top: 12px; }
@@ -53,7 +53,7 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 .intro dt { color: var(--mute); }
 .block + .block { margin-top: 64px; }
 .block > h2 { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
-.block > h2 a { font-weight: 400; text-decoration: underline; }
+.block > h2 a { font-weight: 470; text-decoration: underline; }
 .video { aspect-ratio: 16 / 9; height: auto; }
 .pdf { height: 86vh; min-height: 520px; }
 .block figure + figure { margin-top: 20px; }
@@ -120,7 +120,7 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 
 /* CV (yuriky: 묶음 제목 아래 "시기 + 내용" 한 줄씩) */
 .cv, .posts, .post { max-width: 900px; }
-.cv h1 { font-size: 26px; line-height: 1.35; font-weight: 600; }
+.cv h1 { font-size: 26px; line-height: 1.35; font-weight: 635; }
 .cv .who { color: var(--mute); margin-bottom: 8px; }
 .cv h2 { font-size: 15px; font-weight: 700; margin: 44px 0 10px; }
 .cv-rows li { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 24px; padding: 5px 0; font-size: 15px; line-height: 1.6; }
@@ -130,12 +130,12 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 /* 글 목록 (semacoral: 제목 → 요약 → 키워드) */
 .posts li { padding: 22px 0; border-top: 1px solid var(--line); }
 .posts li:last-child { border-bottom: 1px solid var(--line); }
-.posts .t { font-size: 20px; line-height: 1.4; font-weight: 500; }
+.posts .t { font-size: 20px; line-height: 1.4; font-weight: 570; }
 .posts .m { font-size: 14px; color: var(--mute); margin-top: 2px; }
 .posts .d { margin-top: 10px; max-width: 40em; }
 
 /* 글 상세 (sidi: 제목 → 위아래 선 사이 메타 한 줄 → 본문) */
-.post h1 { font-size: 30px; line-height: 1.4; font-weight: 600; }
+.post h1 { font-size: 30px; line-height: 1.4; font-weight: 635; }
 .post .meta { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 20px 0 36px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--mute); }
 .post .text { font-size: 17px; line-height: 1.8; max-width: 38em; min-height: 12em; }
 
@@ -153,7 +153,7 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 .facts { max-width: 560px; font-size: 15px; line-height: 1.6; }
 .facts div { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 20px; padding: 3px 0; }
 .facts dt { color: var(--mute); }
-.now .t { font-size: 15px; line-height: 1.6; font-weight: 600; margin: 2px 0 10px; }
+.now .t { font-size: 15px; line-height: 1.6; font-weight: 635; margin: 2px 0 10px; }
 
 /* 작업 전체 줄 정리: 오른쪽 끝에 영상, PDF 링크 열. 그 밖의 작업과 스터디는 이미지를 작게, 설명 없이. */
 .items li { grid-template-columns: 260px minmax(0, 1fr) auto; }
@@ -204,7 +204,7 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 .ex-info div { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 20px; padding: 3px 0; }
 .ex-info dt { color: var(--mute); }
 .essay { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 34em) minmax(0, 1fr); column-gap: 48px; align-items: start; }
-.essay h2 { font-size: 22px; line-height: 1.4; font-weight: 600; }
+.essay h2 { font-size: 22px; line-height: 1.4; font-weight: 635; }
 .essay .by { font-size: 14px; color: var(--mute); margin: 4px 0 28px; }
 .essay-text p:not(.by) { font-size: 16px; line-height: 1.9; text-indent: 1em; }
 .essay-pics figure + figure { margin-top: 32px; }
@@ -236,13 +236,13 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 .d-text { font-size: 15px; line-height: 1.7; margin-top: 28px; }
 .d-text p + p { margin-top: 10px; }
 .d-spec { width: calc(100% + 20px); margin: 32px -10px 0; border-collapse: collapse; font-size: 15px; line-height: 1.3; }
-.d-spec th, .d-spec td { padding: 4px 10px; text-align: left; font-weight: 400; vertical-align: top; }
+.d-spec th, .d-spec td { padding: 4px 10px; text-align: left; font-weight: 470; vertical-align: top; }
 .d-spec th { width: 96px; color: var(--mute); }
 .d-end { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .d-end a { text-decoration: underline; }
 .d-media { margin-left: 400px; padding: 44px 32px 80px 0; }
 .d-media > * + * { margin-top: 20px; }
-.d-media .d-lab { font-size: 14px; font-weight: 400; color: var(--mute); margin: 48px 0 10px; }
+.d-media .d-lab { font-size: 14px; font-weight: 470; color: var(--mute); margin: 48px 0 10px; }
 .d-media iframe.pdf { height: 86vh; min-height: 520px; }
 .d-media .pager { max-width: none; margin-top: 72px; }
 @media (max-width: 1000px) {
@@ -392,7 +392,7 @@ body.dpage { background: var(--bg); }
 .post .text h2 { font-size: 16px; line-height: 1.6; font-weight: 700; margin: 48px 0 12px; }
 .post .text .fn { margin-top: 56px; font-size: 13px; }
 .posts li { padding: 14px 0; }
-.posts .t { font-size: 18px; line-height: 1.4; font-weight: 500; }
+.posts .t { font-size: 18px; line-height: 1.4; font-weight: 570; }
 .posts .m { font-size: 14px; margin-top: 0; }
 
 /* 상세 창 세로를 화면에 거의 꽉 차게 */
@@ -429,7 +429,7 @@ body.dpage { background: var(--bg); }
 .plist > li:last-child { border-bottom: 1px solid var(--line); }
 .plist .th { display: block; aspect-ratio: 16 / 9; }
 .plist .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.plist .t { font-size: 18px; line-height: 1.4; font-weight: 500; }
+.plist .t { font-size: 18px; line-height: 1.4; font-weight: 570; }
 .plist .m { font-size: 14px; color: var(--mute); }
 .plist .boxes { margin: 8px 0 0; }
 .plist .boxes li { border: 0; padding: 0; }
@@ -473,7 +473,7 @@ body.dpage { background: var(--bg); }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 .tiles .th { display: block; aspect-ratio: 16 / 9; background: #ececec; margin-bottom: 8px; }
 .tiles .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tiles .t { font-size: 15px; font-weight: 500; }
+.tiles .t { font-size: 15px; font-weight: 570; }
 .tiles .k { font-size: 13px; color: var(--mute); }
 @media (max-width: 767px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -486,7 +486,7 @@ body.dpage { background: var(--bg); }
 .rv > li { display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 28px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line); }
 .rv > li:last-child { border-bottom: 1px solid var(--line); }
 .rv img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.rv .t { font-size: 18px; line-height: 1.4; font-weight: 500; }
+.rv .t { font-size: 18px; line-height: 1.4; font-weight: 570; }
 .rv .p { font-size: 14px; color: var(--mute); margin-top: 2px; }
 .rv .n { margin-top: 10px; font-size: 15px; line-height: 1.7; }
 .rv .n li + li { margin-top: 4px; }
@@ -557,7 +557,7 @@ body.dpage { background: var(--bg); }
 .side .menu li a { color: var(--ink); font-weight: 700; }
 .side .menu li a[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
 /* 아래쪽 메뉴는 검정은 그대로 두고 굵기만 보통으로: 검정이면 맨 윗급, 굵은 것은 아래에 딸린 작업이 있는 묶음 이름 */
-.side .menu li a { font-weight: 400; }
+.side .menu li a { font-weight: 470; }
 
 /* 첫 화면에 소개글이 없을 때: 그림과 현재 소속을 예전 폭(900px)으로 */
 .home-plain figure, .home-plain .now { max-width: 900px; }
@@ -574,8 +574,15 @@ body.dpage { background: var(--bg); }
 /* 첫 화면 오른쪽 칸(소개글, 현재 소속)은 너무 길게 뻗지 않게 폭을 줄인다. 현재 소속의 표가 줄바꿈되지 않을 만큼은 남긴다 */
 .home-side { max-width: 380px; }
 /* "시프트업 / 프로젝트 스피릿": 아래 표와 같은 크기로 (굵기만 조금 다르게) */
-.now .t { font-size: 15px; line-height: 1.6; font-weight: 600; }
+.now .t { font-size: 15px; line-height: 1.6; font-weight: 635; }
 /* "시프트업 / 프로젝트 스피릿": 눈에 덜 띄게 굵기를 보통으로 */
-.now .t { font-weight: 400; }
+.now .t { font-weight: 470; }
 /* "시프트업 / 프로젝트 스피릿": 굵게와 보통의 중간 굵기 */
-.now .t { font-weight: 500; }
+.now .t { font-weight: 570; }
+
+/* CV 의 링크: 누를 수 있다는 것이 보이게 밑줄 */
+.cv-rows a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: #b4b4b4; }
+.cv-rows a:hover { text-decoration-color: currentColor; }
+
+/* 글꼴 굵기: 웹에서 받는 가변형 Pretendard 는 같은 숫자여도 컴퓨터에 깔린 것보다 얇게 보인다.
+   그래서 보통은 470, 중간은 570, 조금 굵게는 635 로 쓴다 (깔린 글꼴의 400, 500, 600 과 같은 진하기). 굵게는 700 그대로 */
