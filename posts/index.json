@@ -5,6 +5,7 @@
   "date": "2024.01.27",
   "kind": "글",
   "category": "에세이",
+  "pin": false,
   "tags": [
    "야숨",
    "일본 미술사"
@@ -17,6 +18,7 @@
   "date": "2024.07.21",
   "kind": "글",
   "category": "리뷰",
+  "pin": false,
   "tags": [
    "오픈월드",
    "레벨디자인",
@@ -31,6 +33,7 @@
   "date": "2024.07.22",
   "kind": "글",
   "category": "후기",
+  "pin": false,
   "tags": [
    "넥슨",
    "게임잼",
@@ -44,6 +47,7 @@
   "date": "2024.10.06",
   "kind": "글",
   "category": "리뷰",
+  "pin": false,
   "tags": [
    "역전재판",
    "스토리"
@@ -56,6 +60,7 @@
   "date": "2025.02.12",
   "kind": "글",
   "category": "후기",
+  "pin": false,
   "tags": [
    "넥슨",
    "메토링",
@@ -69,6 +74,7 @@
   "date": "2025.11.18",
   "kind": "글",
   "category": "리뷰",
+  "pin": false,
   "tags": [
    "붕괴 3rd",
    "스타레일",
@@ -82,6 +88,7 @@
   "date": "2025.01.18",
   "kind": "글",
   "category": "에세이",
+  "pin": false,
   "tags": [
    "선택",
    "자유도",
@@ -95,6 +102,17 @@
   "date": "2025.07",
   "kind": "전시 글",
   "category": "",
+  "pin": false,
+  "tags": [],
+  "thumb": ""
+ },
+ {
+  "slug": "unphysical-rhythm-essay",
+  "title": "unphysical-rhythm-essay",
+  "date": "",
+  "kind": "전시 글",
+  "category": "",
+  "pin": false,
   "tags": [],
   "thumb": ""
  },
@@ -104,6 +122,7 @@
   "date": "2025.01.18",
   "kind": "글",
   "category": "리뷰",
+  "pin": true,
   "tags": [
    "야숨",
    "오픈월드",

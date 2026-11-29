@@ -536,3 +536,17 @@ body.dpage { background: var(--bg); }
 .plist.big .t { font-size: 18px; }
 .plist.big .th { background: #ececec; }
 @media (max-width: 767px) { .plist.big > li { grid-template-columns: 1fr; row-gap: 12px; } }
+
+/* 전시 상세에 작품 사진이 없을 때: 글만 한 칸으로 */
+.x-essay.solo { display: block; }
+.x-essay.solo .x-text { max-width: 38em; }
+.x-essay.solo .x-text .by { margin-top: 0; }
+
+/* 목차의 높이를 모든 페이지에서 첫 화면과 같게 (이름은 맨 위, 목차는 화면 높이에 따라 조금 내려온다) */
+@media (min-width: 768px) {
+  body { --down: clamp(0px, calc((100vh - 800px) / 2), 140px); }
+  .side nav { margin-top: var(--down); }
+}
+
+/* 묶음 제목 (레벨디자인, 인디게임, 리뷰 글, 플레이 리뷰, 에세이 ...): 날짜 글씨와 같은 크기의 굵은 검정 */
+.group > h2 { font-size: 14px; font-weight: 700; color: var(--ink); }

@@ -78,7 +78,8 @@
     return fetch('/__move?from=' + encodeURIComponent((fromPriv ? PPATH : REPO_PATH) + path) + '&to=' + encodeURIComponent((toPriv ? PPATH : REPO_PATH) + path), { method: 'POST' })
       .then(function (r) { if (!r.ok) throw new Error('옮기지 못했습니다 (' + r.status + ')'); });
   }
-  function sorted(list) { return list.slice().sort(function (a, b) { return (b.date || '0').localeCompare(a.date || '0'); }); }
+  // 맨 위에 고정한 글이 먼저, 그 다음은 최신순
+  function sorted(list) { return list.slice().sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.date || '0').localeCompare(a.date || '0'); }); }
 
   var Store = { base: BASE, mode: mode, canEdit: function () { return mode() !== 'none'; }, privateBase: PBASE, hasPrivate: hasPrivate, read: read, write: write, readPrivate: readPrivate, privateIndex: privateIndex, remove: remove, move: move, index: index, sorted: sorted, token: token, setToken: setToken };
   window.PostStore = Store;

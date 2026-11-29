@@ -101,13 +101,14 @@
 
   // 글 목록(index.json)에 들어갈 한 줄을 글 파일에서 뽑는다. 빌드와 편집기가 같이 쓴다.
   //   category  분류 (에세이, 리뷰, 후기, 일기 ...)   tags  키워드 (쉼표로 나눠 적는다)
+  //   pin       yes 라고 적으면 목록에서 날짜와 상관없이 맨 위에 온다
   //   thumb     목록에 보일 이미지: 머리말에 thumb 로 골라 둔 것, 없으면 글 속 첫 이미지, 그것도 없으면 첫 YouTube 영상의 썸네일
   function entry(slug, raw) {
     var p = parseFrontmatter(raw), m = p.meta;
     var im = /^!\[[^\]]*\]\(([^)\s]+)\)/m.exec(p.body);
     var yt = /^https?:\/\/(?:youtu\.be\/|(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^\s#]*&)?v=|shorts\/|embed\/))([\w-]{11})/m.exec(p.body);
     return {
-      slug: slug, title: m.title || slug, date: m.date || '', kind: m.kind || '글', category: m.category || '',
+      slug: slug, title: m.title || slug, date: m.date || '', kind: m.kind || '글', category: m.category || '', pin: /^(yes|true|1)$/i.test(m.pin || ''),
       tags: (m.tags || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean),
       thumb: m.thumb ? m.thumb : im ? im[1] : (yt ?'https://img.youtube.com/vi/' + yt[1] + '/hqdefault.jpg' : '')
     };

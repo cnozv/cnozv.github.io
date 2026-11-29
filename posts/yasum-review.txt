@@ -4,6 +4,7 @@ kind: 글
 category: 리뷰
 tags: 야숨, 오픈월드, 내러티브
 thumb: img/yasum-review-1795961705390-21.webp
+pin: yes
 
 ## 들어가며 - 야숨의 오프닝 신
 
