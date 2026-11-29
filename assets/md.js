@@ -1,6 +1,7 @@
 // 글 본문(마크다운)을 HTML로 바꾼다. 편집기의 미리보기(브라우저)와 빌드 스크립트(Node)가 같이 쓴다.
 // 지원하는 것:
 //   ## 소제목            → 소제목
+//   ### 작은 소제목      → 본문과 같은 크기의 굵은 글씨
 //   빈 줄로 나눈 문단     → 문단 (문단 안에서 줄만 바꾸면 그대로 줄이 바뀐다)
 //   https://...          → 그냥 적은 주소도 링크가 된다
 //   YouTube 주소         → 한 줄에 주소만 적으면 그 자리에 영상이 들어간다 (눌러서 재생)
@@ -77,6 +78,9 @@
         return '<iframe class="video" src="https://www.youtube-nocookie.com/embed/' + yt[1] + (t ? '?start=' + t[1] : '') + '" title="YouTube 영상" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
       }
       if (b.indexOf('## ') === 0) return '<h2>' + inline(b.slice(3)) + '</h2>';
+      // ### 로 시작하는 줄은 굵은 글씨의 작은 소제목. 같은 덩어리에 이어지는 줄이 있으면 그 아래 문단으로 둔다
+      var h3 = b.match(/^#{3,6} +([^\n]*)(?:\n([\s\S]*))?$/);
+      if (h3) return '<h3>' + inline(h3[1]) + '</h3>' + (h3[2] && h3[2].trim() ? '\n<p>' + inline(h3[2].trim()) + '</p>' : '');
       var im = b.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
       if (im) return '<figure><img src="' + esc(img(im[2])) + '" alt="' + esc(im[1]) + '" loading="lazy">' + (im[1] ? '<figcaption>' + esc(im[1]) + '</figcaption>' : '') + '</figure>';
       if (b.charAt(0) === '>') return '<blockquote><p>' + inline(b.replace(/^>[ \t]?/gm, '').replace(/\n/g, ' ')) + '</p></blockquote>';

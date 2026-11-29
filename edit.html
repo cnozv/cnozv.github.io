@@ -9,7 +9,7 @@
 <meta name="posts-path" content="posts/">
 <meta name="posts-private-base" content="_draft/private/">
 <meta name="posts-private-path" content="_draft/private/">
-<link rel="stylesheet" href="assets/site.css?v=mx21w16u">
+<link rel="stylesheet" href="assets/site.css?v=mx220mnm">
 <style>
 /* 글 편집기: 사이트에 보이는 모양 그대로 쓰는 한 칸짜리. 이미지와 영상이 쓰는 자리에서 바로 보인다.
    내 컴퓨터의 미리보기에서는 바로 쓸 수 있고, 실제 사이트에서는 GitHub 토큰을 넣은 브라우저에서만 저장된다. */
@@ -90,6 +90,7 @@ body { margin: 0; }
 
   <div class="ed-tools" role="toolbar" aria-label="글 꾸미기">
     <button type="button" data-do="h2">소제목</button>
+    <button type="button" data-do="h3">작은 소제목</button>
     <button type="button" data-do="bold">굵게</button>
     <button type="button" data-do="quote">인용</button>
     <button type="button" data-do="link">링크</button>
@@ -103,8 +104,8 @@ body { margin: 0; }
 </div>
 
 </div>
-<script src="assets/md.js?v=mx21w16u"></script>
-<script src="assets/post.js?v=mx21w16u"></script>
+<script src="assets/md.js?v=mx220mnm"></script>
+<script src="assets/post.js?v=mx220mnm"></script>
 <script>
 (function () {
   var S = window.PostStore;
@@ -137,7 +138,7 @@ body { margin: 0; }
   // ── 글 파일의 본문 ↔ 쓰는 칸 ──
   function toDom(md) {
     body.innerHTML = PostMd.render(md, { edit: true, img: imgUrl });
-    if (!body.querySelector('p, h2, blockquote')) body.insertBefore(emptyP(), body.firstChild);
+    if (!body.querySelector('p, h2, h3, blockquote')) body.insertBefore(emptyP(), body.firstChild);
     decorate();
   }
   function thumbOf(block) {
@@ -169,7 +170,7 @@ body { margin: 0; }
       var inner = inlineMd(n);
       if (tag === 'STRONG' || tag === 'B') { s += inner.trim() ? '**' + inner + '**' : inner; return; }
       if (tag === 'A') { var h = n.getAttribute('href') || ''; s += (!h || inner === h) ? inner : '[' + inner + '](' + h + ')'; return; }
-      if (/^(P|DIV|H2|LI|BLOCKQUOTE)$/.test(tag) && s && !/\n$/.test(s)) s += '\n';
+      if (/^(P|DIV|H2|H3|LI|BLOCKQUOTE)$/.test(tag) && s && !/\n$/.test(s)) s += '\n';
       s += inner;
     });
     return s;
@@ -192,6 +193,7 @@ body { margin: 0; }
       var text = clean(inlineMd(n));
       if (!text) return;
       if (tag === 'H2') blocks.push('## ' + text.replace(/\n/g, ' '));
+      else if (tag === 'H3') blocks.push('### ' + text.replace(/\n/g, ' '));
       else if (tag === 'BLOCKQUOTE') blocks.push(text.split('\n').map(function (l) { return '> ' + l; }).join('\n'));
       else text.split(/\n{2,}/).forEach(function (b) { blocks.push(b); });
     });
@@ -257,6 +259,7 @@ body { margin: 0; }
   }
   var actions = {
     h2: function () { restore(); document.execCommand('formatBlock', false, blockTag() === 'H2' ? 'p' : 'h2'); touched(); },
+    h3: function () { restore(); document.execCommand('formatBlock', false, blockTag() === 'H3' ? 'p' : 'h3'); touched(); },
     quote: function () { restore(); document.execCommand('formatBlock', false, blockTag() === 'BLOCKQUOTE' ? 'p' : 'blockquote'); touched(); },
     bold: function () { restore(); document.execCommand('bold'); touched(); },
     link: function () { var url = prompt('링크 주소', 'https://'); if (!url) return; restore(); if (window.getSelection().isCollapsed) document.execCommand('insertHTML', false, '<a href="' + PostMd.esc(url) + '">' + PostMd.esc(url) + '</a>'); else document.execCommand('createLink', false, url); touched(); },
@@ -282,7 +285,7 @@ body { margin: 0; }
     var tb = e.target.closest('.tb');
     if (tb) { var v = thumbOf(tb.parentNode); thumb = thumb === v ? '' : v; decorate(); touched(); say(thumb ? '이 이미지를 글 목록의 썸네일로 씁니다.' : '썸네일을 고르지 않았습니다. 글 속 첫 이미지가 쓰입니다.'); return; }
     var rm = e.target.closest('.rm');
-    if (rm) { rm.parentNode.remove(); if (!body.querySelector('p, h2, blockquote')) body.insertBefore(emptyP(), body.firstChild); decorate(); touched(); }
+    if (rm) { rm.parentNode.remove(); if (!body.querySelector('p, h2, h3, blockquote')) body.insertBefore(emptyP(), body.firstChild); decorate(); touched(); }
   });
 
   // ── 이미지: 넣는 즉시 글 폴더의 img 에 올리고, 쓰던 자리에 그림으로 넣는다 ──
