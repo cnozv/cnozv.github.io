@@ -122,8 +122,8 @@
   function listPage(ul) {
     var bar = document.querySelector('[data-posts-filter]');
     var views = document.querySelector('[data-posts-view]');
-    var cat = '', tag = '', view = 'list';
-    try { view = localStorage.getItem('posts-view') || 'list'; } catch (e) {}
+    var cat = '', tag = '', view = 'cards'; // 기본은 이미지 보기
+    try { view = localStorage.getItem('posts-view') || 'cards'; } catch (e) {}
     function fromHash() { try { cat = decodeURIComponent(location.hash.slice(1)); } catch (e) { cat = ''; } tag = ''; }
     function apply() {
       ul.className = 'plist' + (view === 'cards' ? ' cards' : '');
@@ -181,6 +181,19 @@
     // 글 창을 바로 연 경우
     var panel = document.querySelector('body.dpage [data-post="body"]');
     if (panel) load(document, slugOf(location.search));
+
+    // 미리 만들어진 목록(스터디)의 보기 전환: 목록 / 이미지. 기본은 이미지
+    Array.prototype.forEach.call(document.querySelectorAll('[data-view-list]'), function (list) {
+      var key = 'view-' + list.dataset.viewList, v = 'cards';
+      try { v = localStorage.getItem(key) || 'cards'; } catch (e) {}
+      var btns = document.querySelectorAll('[data-view-for="' + list.dataset.viewList + '"] button');
+      function show() {
+        list.classList.toggle('cards', v === 'cards');
+        Array.prototype.forEach.call(btns, function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+      }
+      Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { v = b.dataset.view; try { localStorage.setItem(key, v); } catch (e) {} show(); }); });
+      show();
+    });
 
     // 글 목록
     var ul = document.querySelector('[data-posts]');
