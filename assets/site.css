@@ -600,3 +600,10 @@ body.dpage { background: var(--bg); }
 /* 목록/이미지 버튼은 언제나 오른쪽 위에 둔다 ("새 글"이 안 보이는 실제 사이트에서도 왼쪽으로 가지 않게) */
 .pbar { align-items: flex-start; }
 .pbar .pview { margin-left: auto; }
+
+/* 맨 아래 저작권 줄: 가로선 없이 글자만 */
+.foot { border-top: 0; padding-top: 0; max-width: none; }
+/* 목차의 Contact: 누를 수 없는 제목이라 링크 모양을 내지 않는다 */
+.side h2.contact { color: var(--ink); }
+/* 맨 아래 줄: 가로선은 이름(PARK MINJI) 왼쪽 끝부터 페이지 오른쪽 여백까지 한 번에 긋는다 (내용 폭과 어긋나 보이지 않게) */
+.foot { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 14px; justify-content: center; text-align: center; }
