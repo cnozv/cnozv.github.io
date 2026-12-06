@@ -83,6 +83,7 @@ iframe { display: block; width: 100%; border: 0; background: #ececec; }
 .k-play { background: #ecdfe3; }
 .k-jam { background: #e9e1dd; }
 .k-git { background: #e2e3e4; }
+.k-award { background: #ece5d5; }
 .detail .kind { margin-bottom: 0; }
 .detail .tags { margin-bottom: 28px; }
 
