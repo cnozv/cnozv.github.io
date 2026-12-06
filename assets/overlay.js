@@ -5,24 +5,37 @@
 (function () {
   var DETAIL = /(^|\/)(w-[a-z0-9-]+\.html|post\.html\?p=[^&#]+)(#.*)?$/; // w-이름.html 작업, post.html?p=이름 글
   var layer = null;
+  var loading = 0;   // 가져오는 중인 창 번호. 0이면 가져오는 중이 아님
   var lastFocus = null;
   var baseTitle = document.title;
 
+  // 열린 창을 모두 닫는다. 창이 겹쳐 남는 일이 없게 화면에 있는 창은 전부 지운다
   function close(fromPop) {
-    if (!layer) return;
-    layer.remove();
+    loading = 0;
+    var any = document.querySelectorAll('.d-layer');
+    if (!layer && !any.length) return;
+    for (var i = 0; i < any.length; i++) any[i].remove();
     layer = null;
     document.documentElement.style.overflow = '';
     document.title = baseTitle;
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-    if (!fromPop) history.back();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    if (fromPop) return;
+    // 창을 열 때 쌓은 기록이 지금 자리에 있을 때만 뒤로 간다. 아니면 주소만 원래대로 돌린다
+    if (history.state && history.state.overlay) history.back();
+    else if (openedFrom) history.replaceState(null, '', openedFrom);
   }
 
+  var openedFrom = null;
+
   function open(href) {
+    var ticket = ++loading;
     fetch(href).then(function (r) {
       if (!r.ok) throw new Error('load failed');
       return r.text();
     }).then(function (html) {
+      // 그사이 닫혔거나 다른 창을 열기 시작했으면 이 결과는 버린다
+      if (ticket !== loading || layer) return;
+      loading = 0;
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var panel = doc.querySelector('.d-panel');
       if (!panel) throw new Error('no panel');
@@ -57,6 +70,7 @@
       });
 
       layer.dataset.from = location.pathname;
+      openedFrom = location.pathname + location.search + location.hash;
       document.body.appendChild(layer);
       document.documentElement.style.overflow = 'hidden';
       history.pushState({ overlay: true }, '', href);
@@ -65,19 +79,26 @@
       // 글 창이면 글 파일을 읽어 채운다
       if (window.PostView && /post\.html\?/.test(href)) window.PostView.load(box, window.PostView.slugOf(href));
       x.focus();
-    }).catch(function () { location.href = href; });
+    }).catch(function () { if (ticket === loading) location.href = href; });
   }
 
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href]');
-    if (!a || layer) return;
+    if (!a) return;
     var href = a.getAttribute('href');
     if (!DETAIL.test(href)) return;
+    if (layer) return;                                   // 창 안의 다른 상세 링크는 평소처럼 이동
     e.preventDefault();
+    if (loading) return;                                 // 가져오는 중에 또 누르면(더블 클릭 등) 무시
     lastFocus = a;
     open(a.href);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && layer) close(false); });
-  window.addEventListener('popstate', function () { if (layer) close(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (layer || loading)) close(false); });
+  // 뒤로 가기: 열린 창은 닫고, 가져오는 중이던 창은 열지 않는다
+  window.addEventListener('popstate', function () { if (layer || loading || document.querySelector('.d-layer')) close(true); });
+  // 다른 페이지에 갔다가 뒤로 와서 화면이 그대로 복원됐을 때, 주소가 상세가 아니면 남은 창을 지운다
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !(history.state && history.state.overlay) && document.querySelector('.d-layer')) close(true);
+  });
 })();
