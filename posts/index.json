@@ -6,6 +6,7 @@
   "kind": "글",
   "category": "에세이",
   "pin": false,
+  "order": 0,
   "tags": [
    "야숨",
    "일본 미술사"
@@ -19,6 +20,7 @@
   "kind": "글",
   "category": "리뷰",
   "pin": false,
+  "order": 1,
   "tags": [
    "오픈월드",
    "레벨디자인",
@@ -34,6 +36,7 @@
   "kind": "글",
   "category": "후기",
   "pin": true,
+  "order": 0,
   "tags": [
    "넥슨",
    "게임잼",
@@ -42,12 +45,27 @@
   "thumb": "img/2024-07-22-nexon-gamejam-1795963545421-274.webp"
  },
  {
+  "slug": "2024-10-06-ace-attorney-3-5",
+  "title": "역전재판 3 리뷰",
+  "date": "2024.10.06",
+  "kind": "글",
+  "category": "리뷰",
+  "pin": false,
+  "order": 2,
+  "tags": [
+   "역전재판",
+   "스토리"
+  ],
+  "thumb": "img/2024-10-06-ace-attorney-3-5-1795962555940-258.webp"
+ },
+ {
   "slug": "2025-02-12-nexon-metoring",
   "title": "2025 넥슨 대학생 커리어 캠프 메토링 최우수상&기획MVP 후기",
   "date": "2025.02.12",
   "kind": "글",
   "category": "후기",
   "pin": false,
+  "order": 0,
   "tags": [
    "넥슨",
    "메토링",
@@ -56,12 +74,28 @@
   "thumb": "img/2025-02-12-nexon-metoring-1795963857948-985.webp"
  },
  {
+  "slug": "2025-11-18-honkai-3rd",
+  "title": "붕괴: 3rd 1부, 스타레일 3.7버전 스토리 리뷰",
+  "date": "2025.11.18",
+  "kind": "글",
+  "category": "리뷰",
+  "pin": false,
+  "order": 3,
+  "tags": [
+   "붕괴 3rd",
+   "스타레일",
+   "스토리"
+  ],
+  "thumb": "img/2025-11-18-honkai-3rd-1795958038726-338.webp"
+ },
+ {
   "slug": "choice-footnoted",
   "title": "게임에서의 선택에 대해",
   "date": "2025.01.18",
   "kind": "글",
   "category": "에세이",
   "pin": false,
+  "order": 0,
   "tags": [
    "선택",
    "자유도",
@@ -76,6 +110,7 @@
   "kind": "전시 글",
   "category": "",
   "pin": false,
+  "order": 0,
   "tags": [],
   "thumb": ""
  },
@@ -86,6 +121,7 @@
   "kind": "전시 글",
   "category": "",
   "pin": false,
+  "order": 0,
   "tags": [],
   "thumb": ""
  },
@@ -96,6 +132,7 @@
   "kind": "글",
   "category": "리뷰",
   "pin": true,
+  "order": 0,
   "tags": [
    "야숨",
    "오픈월드",
