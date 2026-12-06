@@ -488,7 +488,7 @@ body.dpage { background: var(--bg); }
 .rv > li:last-child { border-bottom: 1px solid var(--line); }
 .rv img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .rv .t { font-size: 18px; line-height: 1.4; font-weight: 570; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-.rv .t .tag { font-weight: 400; }
+.rv .t .tag { font-weight: 400; font-size: 14px; line-height: 22px; padding: 0 7px; }
 .k-lvl { background: #dbe6e2; }
 .k-chr { background: #ecdfe3; }
 .rv .p { font-size: 14px; color: var(--mute); margin-top: 2px; }
