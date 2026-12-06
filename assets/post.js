@@ -138,6 +138,20 @@
       fill(scope, 'title', p.meta.title);
       var d = fill(scope, 'date', p.meta.date);
       if (d) d.hidden = !p.meta.date;
+      // 머리말의 표 항목(예: followup)을 제목 아래에 "항목 | 내용" 표로 보여 준다
+      var SPEC = { followup: '후속 질문' };
+      var old = scope.querySelector('[data-post="spec"]'); if (old) old.remove();
+      var rows = Object.keys(SPEC).filter(function (k) { return p.meta[k]; });
+      if (rows.length) {
+        var tb = document.createElement('table'); tb.className = 'd-spec'; tb.setAttribute('data-post', 'spec');
+        rows.forEach(function (k) {
+          var tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
+          th.scope = 'row'; th.textContent = SPEC[k]; td.textContent = p.meta[k];
+          tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr);
+        });
+        var after = d || scope.querySelector('[data-post="title"]');
+        if (after) after.parentNode.insertBefore(tb, after.nextSibling);
+      }
       body.innerHTML = window.PostMd.render(p.body, { img: function (s) { return /^https?:/.test(s) ? s : (priv ? PBASE : BASE) + s; } });
       sideNotes(body);
       if (p.meta.title) document.title = p.meta.title + ' | PARK MINJI';
