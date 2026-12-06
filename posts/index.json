@@ -1,0 +1,106 @@
+[
+ {
+  "slug": "2024-01-27-botw-japanese",
+  "title": "'일본풍'이란 무엇일까: 야숨과 지브리, 우키요에",
+  "date": "2024.01.27",
+  "kind": "글",
+  "category": "에세이",
+  "pin": false,
+  "tags": [
+   "야숨",
+   "일본 미술사"
+  ],
+  "thumb": "img/2024-01-27-botw-japanese-1795964861382-865.webp"
+ },
+ {
+  "slug": "2024-07-21-botw-genshin-totk",
+  "title": "오픈월드 게임 : 야숨, 원신, 왕눈",
+  "date": "2024.07.21",
+  "kind": "글",
+  "category": "리뷰",
+  "pin": false,
+  "tags": [
+   "오픈월드",
+   "레벨디자인",
+   "원신",
+   "야숨"
+  ],
+  "thumb": "img/2024-07-21-botw-genshin-totk-1795963140444-378.webp"
+ },
+ {
+  "slug": "2024-07-22-nexon-gamejam",
+  "title": "2024 넥슨 대학생 게임잼 재밌넥 최우수상 후기",
+  "date": "2024.07.22",
+  "kind": "글",
+  "category": "후기",
+  "pin": true,
+  "tags": [
+   "넥슨",
+   "게임잼",
+   "기획"
+  ],
+  "thumb": "img/2024-07-22-nexon-gamejam-1795963545421-274.webp"
+ },
+ {
+  "slug": "2025-02-12-nexon-metoring",
+  "title": "2025 넥슨 대학생 커리어 캠프 메토링 최우수상&기획MVP 후기",
+  "date": "2025.02.12",
+  "kind": "글",
+  "category": "후기",
+  "pin": false,
+  "tags": [
+   "넥슨",
+   "메토링",
+   "기획"
+  ],
+  "thumb": "img/2025-02-12-nexon-metoring-1795963857948-985.webp"
+ },
+ {
+  "slug": "choice-footnoted",
+  "title": "게임에서의 선택에 대해",
+  "date": "2025.01.18",
+  "kind": "글",
+  "category": "에세이",
+  "pin": false,
+  "tags": [
+   "선택",
+   "자유도",
+   "야숨"
+  ],
+  "thumb": "img/choice-footnoted-1795964693210-709.webp"
+ },
+ {
+  "slug": "crumpled-reality-and-fiction",
+  "title": "한데 구겨진 현실과 픽션",
+  "date": "2025.07",
+  "kind": "전시 글",
+  "category": "",
+  "pin": false,
+  "tags": [],
+  "thumb": ""
+ },
+ {
+  "slug": "unphysical-rhythm-essay",
+  "title": "고우리 작가 큐레이팅 글",
+  "date": "",
+  "kind": "전시 글",
+  "category": "",
+  "pin": false,
+  "tags": [],
+  "thumb": ""
+ },
+ {
+  "slug": "yasum-review",
+  "title": "젤다의 전설 야생의 숨결 리뷰",
+  "date": "2025.01.18",
+  "kind": "글",
+  "category": "리뷰",
+  "pin": true,
+  "tags": [
+   "야숨",
+   "오픈월드",
+   "내러티브"
+  ],
+  "thumb": "img/yasum-review-1795961705390-21.webp"
+ }
+]
